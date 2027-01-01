@@ -131,15 +131,15 @@ try {
   function speakText() {
     const raw = document.getElementById("result").innerText;
     if (!raw.trim()) return;
-    const clean = raw.replace(/[*#\-()123:]/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
-    const ttsUrl = "https://translate.google." + "com/translate_tts?ie=UTF-8&client=tw-ob&tl=hi&q=" + encodeURIComponent(clean);
-    new Audio(ttsUrl).play().catch(() => {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(clean);
-      u.lang = "hi-IN";
-      window.speechSynthesis.speak(u);
-    });
-  }
+    const clean = raw.replace(/[*#\-()123:]/g, " ").replace(/\s+/g, " ").trim();
+   window.speechSynthesis.cancel();
+    const msg = new SpeechSynthesisUtterance(clean);
+    msg.lang = "hi-IN";
+    msg.rate = 1.0;
+    msg.pitch = 1.0;
+    window.speechSynthesis.speak(msg);
+  } 
+
 
   function copyResult() {
     navigator.clipboard.writeText(document.getElementById("result").innerText);
