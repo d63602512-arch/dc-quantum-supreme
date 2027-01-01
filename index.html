@@ -128,17 +128,19 @@ try {
     document.getElementById("result").innerText = "📚 आपकी स्थायी रिसर्च याददाश्त:\n\n" + getMemory();
   }
 
-  function speakText() {
+function speakText() {
     const raw = document.getElementById("result").innerText;
     if (!raw.trim()) return;
-    const clean = raw.replace(/[*#\-()123:]/g, " ").replace(/\s+/g, " ").trim();
-   window.speechSynthesis.cancel();
+    const clean = raw.replace(/[*#:()-]/g, " ").replace(/\s+/g, " ").trim();
+    window.speechSynthesis.cancel();
     const msg = new SpeechSynthesisUtterance(clean);
+    const voices = window.speechSynthesis.getVoices();
+    const hi = voices.find(v => v.lang.includes("hi"));
+    if (hi) msg.voice = hi;
     msg.lang = "hi-IN";
     msg.rate = 1.0;
-    msg.pitch = 1.0;
     window.speechSynthesis.speak(msg);
-  } 
+}
 
 
   function copyResult() {
