@@ -6,64 +6,38 @@
 <title>DC QUANTUM SUPREME HD</title>
 <style>
   * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
-  body {
-    margin: 0; padding: 16px; min-height: 100vh;
-    background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
-    color: #f8fafc;
-  }
-  .header {
-    text-align: center; padding: 18px; border-radius: 18px;
-    background: rgba(30, 41, 59, 0.7);
-    border: 1px solid rgba(56, 189, 248, 0.5);
-    box-shadow: 0 0 25px rgba(56, 189, 248, 0.2);
-    margin-bottom: 16px;
-  }
-  .header h1 {
-    margin: 0; font-size: 22px; letter-spacing: 1px;
-    background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .header p { margin: 6px 0 0; font-size: 12px; color: #94a3b8; }
-  .card {
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 18px; padding: 16px; margin-bottom: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  }
-  textarea {
-    width: 100%; height: 100px; padding: 12px; border-radius: 12px;
-    background: #020617; color: #f8fafc; font-size: 15px;
-    border: 1px solid #334155; outline: none; resize: none;
-  }
-  textarea:focus { border-color: #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.3); }
+  body { margin: 0; padding: 16px; min-height: 100vh; background: radial-gradient(circle at top, #0f172a 0%, #020617 100%); color: #f8fafc; }
+  .header { text-align: center; padding: 16px; border-radius: 18px; background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(56, 189, 248, 0.5); margin-bottom: 14px; }
+  .header h1 { margin: 0; font-size: 21px; background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .header p { margin: 5px 0 0; font-size: 12px; color: #94a3b8; }
+  .card { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 18px; padding: 14px; margin-bottom: 14px; }
+  .key-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  input { flex: 1; padding: 10px; border-radius: 10px; background: #020617; color: #38bdf8; border: 1px solid #334155; font-size: 13px; }
+  textarea { width: 100%; height: 95px; padding: 12px; border-radius: 12px; background: #020617; color: #f8fafc; font-size: 15px; border: 1px solid #334155; resize: none; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-  button {
-    padding: 13px 10px; border: none; border-radius: 12px;
-    font-size: 14px; font-weight: bold; color: #fff; cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  button:active { transform: scale(0.96); }
-  .btn-ask { background: linear-gradient(135deg, #0284c7, #2563eb); box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); }
-  .btn-build { background: linear-gradient(135deg, #059669, #10b981); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
-  .btn-speak { background: linear-gradient(135deg, #d97706, #f59e0b); box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); }
-  .btn-mem { background: linear-gradient(135deg, #7c3aed, #8b5cf6); box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4); }
+  button { padding: 12px 10px; border: none; border-radius: 12px; font-size: 14px; font-weight: bold; color: #fff; cursor: pointer; }
+  .btn-key { background: #334155; font-size: 12px; padding: 10px 12px; }
+  .btn-ask { background: linear-gradient(135deg, #0284c7, #2563eb); }
+  .btn-build { background: linear-gradient(135deg, #059669, #10b981); }
+  .btn-speak { background: linear-gradient(135deg, #d97706, #f59e0b); }
+  .btn-mem { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
   .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .badge { font-size: 11px; color: #38bdf8; font-weight: bold; letter-spacing: 0.5px; }
-  .copy-btn {
-    background: #1e293b; border: 1px solid #475569; padding: 5px 10px;
-    font-size: 12px; border-radius: 8px; color: #cbd5e1;
-  }
+  .badge { font-size: 11px; color: #38bdf8; font-weight: bold; }
+  .copy-btn { background: #1e293b; border: 1px solid #475569; padding: 5px 10px; font-size: 12px; border-radius: 8px; color: #cbd5e1; }
   .output { white-space: pre-wrap; line-height: 1.65; font-size: 15px; color: #e2e8f0; }
 </style>
 </head>
 <body>
-
   <div class="header">
     <h1>👑 DC QUANTUM SUPREME HD</h1>
     <p>अल्ट्रा-प्रीमियम सुपर-इंटेलिजेंस | 100% ह्यूमन क्रिएटर कंट्रोल</p>
   </div>
 
   <div class="card">
+    <div class="key-row">
+      <input type="password" id="apiKeyInput" placeholder="यहाँ अपनी नई API Key पेस्ट करें...">
+      <button class="btn-key" onclick="saveKey()">🔑 सेव</button>
+    </div>
     <textarea id="prompt" placeholder="यहाँ अपना आदेश लिखें या कीबोर्ड के माइक से बोलें..."></textarea>
     <div class="grid">
       <button class="btn-ask" onclick="runQuantum('ask')">🚀 आदेश चलाएं</button>
@@ -78,13 +52,24 @@
       <span class="badge">⚡ QUANTUM OUTPUT</span>
       <button class="copy-btn" onclick="copyResult()">📋 कॉपी करें</button>
     </div>
-    <div id="result" class="output">आपका HD क्वांटम ऐप सक्रिय है। ऊपर अपना आदेश दें!</div>
+    <div id="result" class="output">ऊपर अपनी नई API Key सेव करें और फिर अपना आदेश चलाएं!</div>
   </div>
 
 <script>
-  const API_KEY = "AQ.Ab8RN6J_wLHlOpH_k8xbZfQbgCjOxO_MUyiROH20aHtp8CG29g";
   const MODEL = "gemini-3.5-flash-lite";
-  const CORE_LAW = `PROJECT: DC QUANTUM — PERSONAL SUPER INTELLIGENCE. MISSION: Advanced reasoning, unknown discovery, scientific invention, cybersecurity, personal memory. SUPREME GOVERNANCE LAW: The Human Creator (User) has 100% absolute control.`;
+  const CORE_LAW = "PROJECT: DC QUANTUM — PERSONAL SUPER INTELLIGENCE. SUPREME GOVERNANCE LAW: The Human Creator (User) has 100% absolute control.";
+
+  window.onload = () => {
+    const saved = localStorage.getItem("dc_quantum_key");
+    if (saved) document.getElementById("apiKeyInput").value = saved;
+  };
+
+  function saveKey() {
+    const k = document.getElementById("apiKeyInput").value.trim();
+    if (!k) { alert("कृपया पहले अपनी API Key पेस्ट करें!"); return; }
+    localStorage.setItem("dc_quantum_key", k);
+    alert("✅ आपकी चाबी आपके फोन में सुरक्षित सेव हो गई है!");
+  }
 
   function getMemory() {
     return localStorage.getItem("dc_quantum_hd_mem") || "अभी तक कोई पिछली रिसर्च सेव नहीं है।";
@@ -92,13 +77,16 @@
 
   function saveMemory(q, a) {
     const oldMem = localStorage.getItem("dc_quantum_hd_mem") || "";
-    const updated = (oldMem + `\nआदेश: ${q}\nDC QUANTUM: ${a}\n---`).slice(-4000);
-    localStorage.setItem("dc_quantum_hd_mem", updated);
+    localStorage.setItem("dc_quantum_hd_mem", (oldMem + `\nआदेश: ${q}\nDC QUANTUM: ${a}\n---`).slice(-4000));
   }
 
   async function runQuantum(mode) {
+    const apiKey = localStorage.getItem("dc_quantum_key") || document.getElementById("apiKeyInput").value.trim();
+    if (!apiKey) { alert("⚠️ कृपया सबसे ऊपर बॉक्स में अपनी नई API Key डालकर '🔑 सेव' दबाएं!"); return; }
+
     const q = document.getElementById("prompt").value.trim();
-    if (!q) { alert("कृपया पहले बॉक्स में अपना आदेश लिखें!"); return; }
+    if (!q) { alert("कृपया बॉक्स में अपना आदेश लिखें!"); return; }
+
     const out = document.getElementById("result");
     out.innerText = mode === "build" ? "🛠️ नया सॉफ्टवेयर कोड तैयार किया जा रहा है..." : "⚡ DC QUANTUM सोच रहा है...";
 
@@ -109,9 +97,8 @@
     const userPrompt = mode === "build" ? `इस काम के लिए पूरा टूल बनाओ: ${q}` : `पिछली याददाश्त:\n${getMemory()}\n\nनया आदेश: ${q}`;
 
     try {
-            const base = "https://generativelanguage." + "googleapis.com";
-         const path = "/v1beta" + "/models/";
-      const url = base + path + MODEL + ":generateContent?key=" + API_KEY;
+      const base = "https://generativelanguage." + "googleapis.com";
+      const url = base + MODEL + ":generateContent?key=" + apiKey;
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -122,11 +109,15 @@
         })
       });
       const data = await res.json();
+      if (data.error) {
+        out.innerText = "❌ Google API संदेश: " + data.error.message;
+        return;
+      }
       const reply = data.candidates[0].content.parts[0].text;
       out.innerText = reply;
       saveMemory(q, reply);
     } catch (err) {
-      out.innerText = "⚠️ इंटरनेट या API कनेक्शन जांचें: " + err.message;
+      out.innerText = "⚠️ इंटरनेट कनेक्शन जांचें: " + err.message;
     }
   }
 
@@ -135,20 +126,22 @@
   }
 
   function speakText() {
-    const text = document.getElementById("result").innerText;
-    if (!text) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text.replace(/[*#-]/g, " "));
-    u.lang = "hi-IN";
-    window.speechSynthesis.speak(u);
+    const raw = document.getElementById("result").innerText;
+    if (!raw.trim()) return;
+    const clean = raw.replace(/[*#\-()123:]/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
+    const ttsUrl = "https://translate.google." + "com/translate_tts?ie=UTF-8&client=tw-ob&tl=hi&q=" + encodeURIComponent(clean);
+    new Audio(ttsUrl).play().catch(() => {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = "hi-IN";
+      window.speechSynthesis.speak(u);
+    });
   }
 
   function copyResult() {
-    const text = document.getElementById("result").innerText;
-    navigator.clipboard.writeText(text);
+    navigator.clipboard.writeText(document.getElementById("result").innerText);
     alert("✅ पूरा जवाब कॉपी हो गया है!");
   }
 </script>
 </body>
 </html>
- 
