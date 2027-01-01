@@ -133,30 +133,18 @@
     const btn = document.getElementById("speakBtn");
     const raw = document.getElementById("result").innerText;
     if (!raw.trim()) return;
-
     const clean = raw.replace(/[*#:()-]/g, " ").replace(/\s+/g, " ").trim();
+    window.speechSynthesis.cancel();
+    const msg = new SpeechSynthesisUtterance(clean);
+    const voices = window.speechSynthesis.getVoices();
+    const hiVoice = voices.find(v => v.lang.toLowerCase().includes("hi"));
+    if (hiVoice) msg.voice = hiVoice;
+    msg.lang = "hi-IN";
+    msg.rate = 1.0;
     btn.innerText = "🔊 बोल रहा है...";
-
-    const shortText = clean.slice(0, 180);
-    const ttsHost = "translate.google." + "com";
-    const ttsUrl = "https:" + S + S + ttsHost + S + "translate_tts?ie=UTF-8&client=tw-ob&tl=hi&q=" + encodeURIComponent(shortText);
-
-    const audio = new Audio(ttsUrl);
-    audio.onended = () => { btn.innerText = "🔊 बोलकर सुनाएं"; };
-    audio.onerror = () => {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const msg = new SpeechSynthesisUtterance(clean);
-        msg.lang = "hi-IN";
-        msg.onend = () => { btn.innerText = "🔊 बोलकर सुनाएं"; };
-        window.speechSynthesis.speak(msg);
-      } else {
-        btn.innerText = "🔊 बोलकर सुनाएं";
-      }
-    };
-    audio.play().catch(() => {
-      audio.onerror();
-    });
+    msg.onend = () => { btn.innerText = "🔊 बोलकर सुनाएं"; };
+    msg.onerror = () => { btn.innerText = "🔊 बोलकर सुनाएं"; };
+    window.speechSynthesis.speak(msg);
   }
 
   function copyResult() {
