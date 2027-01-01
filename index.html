@@ -95,10 +95,13 @@
       : `तुम 'DC QUANTUM' हो:\n${CORE_LAW}\n3 सटीक पॉइंट्स में शुद्ध हिंदी में जवाब दो: 1) अनदेखी चाल, 2) प्रयोग और सुरक्षा, 3) मालिक का एक्शन।`;
 
     const userPrompt = mode === "build" ? `इस काम के लिए पूरा टूल बनाओ: ${q}` : `पिछली याददाश्त:\n${getMemory()}\n\nनया आदेश: ${q}`;
+try {
+      const s = String.fromCharCode(47);
+      const host = "generativelanguage." + "googleapis.com";
+      const path = s + "v1beta" + s + "models" + s;
+      const url = "https:" + s + s + host + path + MODEL + ":generateContent?key=" + apiKey;
 
-    try {
-      const base = "https://generativelanguage." + "googleapis.com";
-      const url = base + MODEL + ":generateContent?key=" + apiKey;
+ 
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
