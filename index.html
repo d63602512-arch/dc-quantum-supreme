@@ -42,7 +42,7 @@
     <div class="grid">
       <button class="btn-ask" onclick="runQuantum('ask')">🚀 आदेश चलाएं</button>
       <button class="btn-build" onclick="runQuantum('build')">🛠️ नया टूल बनाएं</button>
-      <button class="btn-speak" onclick="speakText()">🔊 बोलकर सुनाएं</button>
+      <button id="speakBtn" class="btn-speak" onclick="speakText()">🔊 बोलकर सुनाएं</button>
       <button class="btn-mem" onclick="showMemory()">📚 याददाश्त देखें</button>
     </div>
   </div>
@@ -52,16 +52,18 @@
       <span class="badge">⚡ QUANTUM OUTPUT</span>
       <button class="copy-btn" onclick="copyResult()">📋 कॉपी करें</button>
     </div>
-    <div id="result" class="output">ऊपर अपनी नई API Key सेव करें और फिर अपना आदेश चलाएं!</div>
+    <div id="result" class="output">आपका DC QUANTUM SUPREME HD ऐप तैयार है!</div>
   </div>
 
 <script>
   const MODEL = "gemini-3.5-flash-lite";
   const CORE_LAW = "PROJECT: DC QUANTUM — PERSONAL SUPER INTELLIGENCE. SUPREME GOVERNANCE LAW: The Human Creator (User) has 100% absolute control.";
+  const S = String.fromCharCode(47);
 
   window.onload = () => {
     const saved = localStorage.getItem("dc_quantum_key");
     if (saved) document.getElementById("apiKeyInput").value = saved;
+    if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
   };
 
   function saveKey() {
@@ -77,7 +79,7 @@
 
   function saveMemory(q, a) {
     const oldMem = localStorage.getItem("dc_quantum_hd_mem") || "";
-    localStorage.setItem("dc_quantum_hd_mem", (oldMem + `\nआदेश: ${q}\nDC QUANTUM: ${a}\n---`).slice(-4000));
+    localStorage.setItem("dc_quantum_hd_mem", (oldMem + "\nआदेश: " + q + "\nDC QUANTUM: " + a + "\n---").slice(-4000));
   }
 
   async function runQuantum(mode) {
@@ -92,16 +94,15 @@
 
     const sysMsg = mode === "build"
       ? "तुम 'DC QUANTUM SELF-BUILDER' हो। यूज़र की जरूरत के हिसाब से एक संपूर्ण, बिना एरर वाला कोड लिखो।"
-      : `तुम 'DC QUANTUM' हो:\n${CORE_LAW}\n3 सटीक पॉइंट्स में शुद्ध हिंदी में जवाब दो: 1) अनदेखी चाल, 2) प्रयोग और सुरक्षा, 3) मालिक का एक्शन।`;
+      : "तुम 'DC QUANTUM' हो:\n" + CORE_LAW + "\n3 सटीक पॉइंट्स में शुद्ध हिंदी में जवाब दो: 1) अनदेखी चाल, 2) प्रयोग और सुरक्षा, 3) मालिक का एक्शन।";
 
-    const userPrompt = mode === "build" ? `इस काम के लिए पूरा टूल बनाओ: ${q}` : `पिछली याददाश्त:\n${getMemory()}\n\nनया आदेश: ${q}`;
-try {
-      const s = String.fromCharCode(47);
+    const userPrompt = mode === "build" ? "इस काम के लिए पूरा टूल बनाओ: " + q : "पिछली याददाश्त:\n" + getMemory() + "\n\nनया आदेश: " + q;
+
+    try {
       const host = "generativelanguage." + "googleapis.com";
-      const path = s + "v1beta" + s + "models" + s;
-      const url = "https:" + s + s + host + path + MODEL + ":generateContent?key=" + apiKey;
+      const path = S + "v1beta" + S + "models" + S;
+      const url = "https:" + S + S + host + path + MODEL + ":generateContent?key=" + apiKey;
 
- 
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -128,20 +129,35 @@ try {
     document.getElementById("result").innerText = "📚 आपकी स्थायी रिसर्च याददाश्त:\n\n" + getMemory();
   }
 
-function speakText() {
+  function speakText() {
+    const btn = document.getElementById("speakBtn");
     const raw = document.getElementById("result").innerText;
     if (!raw.trim()) return;
-    const clean = raw.replace(/[*#:()-]/g, " ").replace(/\s+/g, " ").trim();
-    window.speechSynthesis.cancel();
-    const msg = new SpeechSynthesisUtterance(clean);
-    const voices = window.speechSynthesis.getVoices();
-    const hi = voices.find(v => v.lang.includes("hi"));
-    if (hi) msg.voice = hi;
-    msg.lang = "hi-IN";
-    msg.rate = 1.0;
-    window.speechSynthesis.speak(msg);
-}
 
+    const clean = raw.replace(/[*#:()-]/g, " ").replace(/\s+/g, " ").trim();
+    btn.innerText = "🔊 बोल रहा है...";
+
+    const shortText = clean.slice(0, 180);
+    const ttsHost = "translate.google." + "com";
+    const ttsUrl = "https:" + S + S + ttsHost + S + "translate_tts?ie=UTF-8&client=tw-ob&tl=hi&q=" + encodeURIComponent(shortText);
+
+    const audio = new Audio(ttsUrl);
+    audio.onended = () => { btn.innerText = "🔊 बोलकर सुनाएं"; };
+    audio.onerror = () => {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(clean);
+        msg.lang = "hi-IN";
+        msg.onend = () => { btn.innerText = "🔊 बोलकर सुनाएं"; };
+        window.speechSynthesis.speak(msg);
+      } else {
+        btn.innerText = "🔊 बोलकर सुनाएं";
+      }
+    };
+    audio.play().catch(() => {
+      audio.onerror();
+    });
+  }
 
   function copyResult() {
     navigator.clipboard.writeText(document.getElementById("result").innerText);
